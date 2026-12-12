@@ -23,12 +23,10 @@ function renderShares(holder, url, title, id){
   viewsBadge.textContent = '👁 قراءات النص: جاري التحميل...';
   el.append(viewsBadge);
 
-  fetch('https://api.counterapi.dev/v1/majallat-almanbar/post-' + esc(id || 'home') + '/up')
+  fetch('https://api.counterapi.dev/v1/majallat-almanbar/post-' + esc(id || 'home') + '/up',{signal:AbortSignal.timeout(6000)})
     .then(r => r.json())
     .then(d => {
-      if(d && typeof d.count === 'number'){
-        viewsBadge.textContent = '👁 قراءات هذا النص: ' + d.count.toLocaleString('ar') + ' قراءة';
-      }
+      if(d && typeof d.count === 'number'){viewsBadge.textContent='👁 قراءات هذا النص: '+d.count.toLocaleString('ar')+' قراءة';}else{viewsBadge.remove();}
     })
     .catch(() => { viewsBadge.remove(); });
 
@@ -215,14 +213,12 @@ function comments(target, url, id, title){
 function initMainPageFeatures(){
   let counterEl = document.getElementById('visitorCounter');
   if(counterEl){
-    fetch('https://api.counterapi.dev/v1/majallat-almanbar/site-visits/up')
+    fetch('https://api.counterapi.dev/v1/majallat-almanbar/site-visits/up',{signal:AbortSignal.timeout(6000)})
       .then(r => r.json())
       .then(d => {
-        if(d && typeof d.count === 'number'){
-          counterEl.textContent = d.count.toLocaleString('ar') + ' زيارة';
-        }
+        counterEl.textContent = (d && typeof d.count === 'number') ? d.count.toLocaleString('ar') + ' زيارة' : '—';
       })
-      .catch(() => { counterEl.textContent = 'مفعّل'; });
+      .catch(() => { counterEl.textContent = '—'; });
   }
 
   function bindAjaxForm(formId, msgId){

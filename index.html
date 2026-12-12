@@ -93,7 +93,7 @@
   <section class="connect-panel">
     <h2>مجلة المنبر بالأرقام</h2>
     <div class="stats-badges">
-      <div class="stat-box">الأرشيف الأدبي: <strong id="totalPostsStat">4,288 منشوراً</strong></div>
+      <div class="stat-box">الأرشيف الأدبي: <strong id="totalPostsStat">4,305 منشوراً</strong></div>
       <div class="stat-box">زيارات القراء: <strong id="visitorCounter">جاري التحميل...</strong></div>
     </div>
 
@@ -101,17 +101,17 @@
     <p>نرحب بإبداعاتكم الأدبية والنقدية لنشرها في المجلة بعد مراجعة هيئة التحرير.</p>
     <form name="manbar-submissions" method="POST" data-netlify="true" class="manbar-form" id="submissionForm">
       <input type="hidden" name="form-name" value="manbar-submissions">
-      <input type="text" name="author" placeholder="الاسم الكامل للكاتب / الشاعر *" required>
-      <input type="text" name="country" placeholder="البلد *" required>
-      <input type="email" name="email" placeholder="البريد الإلكتروني أو وسيلة التواصل *" required>
-      <select name="section" required>
+      <input type="text" name="author" aria-label="الاسم الكامل" placeholder="الاسم الكامل للكاتب / الشاعر *" required>
+      <input type="text" name="country" aria-label="البلد" placeholder="البلد *" required>
+      <input type="email" name="email" aria-label="البريد" placeholder="البريد الإلكتروني أو وسيلة التواصل *" required>
+      <select name="section" aria-label="القسم" required>
         <option value="الشعر والنصوص">الشعر والنصوص</option>
         <option value="القصة والسرد">القصة والسرد</option>
         <option value="النقد والدراسات">النقد والدراسات</option>
         <option value="مقالات وحوارات">مقالات وحوارات</option>
       </select>
-      <input type="text" name="title" placeholder="عنوان النص *" required>
-      <textarea name="content" placeholder="اكتب النص الأدبي أو الصقه هنا..." required></textarea>
+      <input type="text" name="title" aria-label="عنوان النص" placeholder="عنوان النص *" required>
+      <textarea name="content" aria-label="النص" placeholder="اكتب النص الأدبي أو الصقه هنا..." required></textarea>
       <button type="submit" class="gold-btn">إرسال النص لهيئة التحرير ✦</button>
       <div id="submissionMsg" class="form-msg" hidden>✓ تم استلام نصك بنجاح، شكراً لمشاركتك في مجلة المنبر.</div>
     </form>
@@ -120,7 +120,7 @@
     <p>سجّل بريدك الإلكتروني لتصلك أحدث النصوص والإصدارات الأدبية.</p>
     <form name="manbar-newsletter" method="POST" data-netlify="true" class="manbar-form" id="newsletterForm">
       <input type="hidden" name="form-name" value="manbar-newsletter">
-      <input type="email" name="email" placeholder="أدخل بريدك الإلكتروني..." required>
+      <input type="email" name="email" aria-label="البريد" placeholder="أدخل بريدك الإلكتروني..." required>
       <button type="submit" class="action">اشترك في النشرة البريدية ✉</button>
       <div id="newsletterMsg" class="form-msg" hidden>✓ تم تسجيل اشتراكك في نشرة مجلة المنبر بنجاح.</div>
     </form>
@@ -147,7 +147,6 @@
 </main>
 <footer>
   <h2>مجلة المنبر</h2>
-  <p><a class="admin-entry" href="/admin/">إدارة المجلة ✦</a></p>
   <p>منبر الأدب والإبداع العربي</p>
   <p>الأرشيف التاريخي من <a href="https://almenbir.wordpress.com/" target="_blank" rel="noopener">صحيفة المنبر على WordPress</a></p>
   <small>النسخة التجريبية للأرشيف — النصوص القديمة محفوظة بصيغتها الأصلية بانتظار المراجعة اللغوية والتحريرية.</small>
